@@ -2,6 +2,7 @@ package tests;
 
 import org.testng.annotations.Test;
 import users.UserFactory;
+
 import static org.testng.Assert.assertEquals;
 
 public class ProductsTest extends BaseTest {
@@ -15,7 +16,6 @@ public class ProductsTest extends BaseTest {
         productsPage.addToCart("Test.allTheThings() T-Shirt (Red)");
         productsPage.addToCart("Sauce Labs Bolt T-Shirt");
         productsPage.addToCart(1);
-        assertEquals(productsPage.checkGoodsQuantity(), "1");
-        //assertEquals(productsPage.checkGoodsQuantitytttt(), "dsfsdfsd2");
+        assertEquals(productsPage.checkGoodsQuantity(), "2");
     }
 }

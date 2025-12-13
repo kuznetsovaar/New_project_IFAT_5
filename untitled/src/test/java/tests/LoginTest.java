@@ -8,7 +8,6 @@ import users.User;
 import users.UserFactory;
 import utils.AllureUtils;
 
-
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
@@ -44,18 +43,6 @@ public class LoginTest extends BaseTest {
     @Story("Пангинация")
     @Severity(SeverityLevel.BLOCKER)
     @Owner("KuznetsovaAR Kuz@ddd.com")
-//@Issue("баг")
-//@TmsLink("тест-кейс")
-    @Flaky
-//    @Test()
-//    public void checkIncorrectLogin(User user, String errorMsg) throws InterruptedException {
-//        //System.out.println("LoginTest inc is running in thread: " + Thread.currentThread().getId());
-//        loginPage.open();
-//        loginPage.login(UserFactory.withLockedUserPermission());
-//        //AllureUtils.takeScreenshot(driver);
-//        assertTrue(loginPage.isErrorMsgAppear(), "Error message does not appear");
-//        assertEquals(loginPage.errorMessageText(), errorMsg);
-//    }
 
     @Test(dataProvider = "loginData")
     public void checkIncorrectLogin(User user, String errorMsg) {
