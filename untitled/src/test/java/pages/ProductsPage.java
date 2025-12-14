@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -23,12 +24,14 @@ public class ProductsPage extends BasePage {
         return driver.findElement(By.xpath(TEXT_LOCATOR_PATTERN.formatted(pageTitle))).isDisplayed();
     }
 
+    @Step("Добавляем товар в корзину по названию товара")
     public void addToCart(final String goodsName) {
         // By addGoodsToCart = By.xpath(String.format(ADD_TO_CART_BUTTON_PATTERN, "Sauce Labs Bike Light"));
         By addGoodsToCart = By.xpath(ADD_TO_CART_BUTTON_PATTERN.formatted(goodsName));
         driver.findElement(addGoodsToCart).click();
     }
 
+    @Step("Добавляем товар в корзину")
     public void addToCart(final int goodsOrder) {
         driver.findElements(By.xpath(TEXT_LOCATOR_PATTERN.formatted("Add to cart"))).get(goodsOrder).click();
     }
@@ -37,7 +40,7 @@ public class ProductsPage extends BasePage {
         return driver.findElement(cartBadge).getText();
     }
 
-    public String checkGoodsQuantitytttt() {
-        return driver.findElement(cartBadge).getDomAttribute("data-test");
+    public void switchToCart(){
+        driver.findElement(cartBadge).click();
     }
 }
